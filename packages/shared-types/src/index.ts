@@ -30,6 +30,7 @@ export const FORM_ARRAY_FIELDS = [
   'waterSources',
   'unsafeWaterTypes',
   'waterFilterNonUseReasons',
+  'unsafeWaterHealthProblems',
 ] as const;
 
 export type FormArrayFieldKey = (typeof FORM_ARRAY_FIELDS)[number];

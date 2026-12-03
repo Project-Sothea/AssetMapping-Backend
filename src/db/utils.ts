@@ -62,6 +62,7 @@ export function sanitizeFormForDb(form: Form, version: number): FormDB {
     waterSources: jsonifyArray(form.waterSources),
     unsafeWaterTypes: jsonifyArray(form.unsafeWaterTypes),
     waterFilterNonUseReasons: jsonifyArray(form.waterFilterNonUseReasons),
+    unsafeWaterHealthProblems: jsonifyArray(form.unsafeWaterHealthProblems),
   };
 }
 
@@ -90,6 +91,7 @@ export function mapFormDbToForm(form: FormDB): Form {
     waterSources: safeJsonStringParse(form.waterSources),
     unsafeWaterTypes: safeJsonStringParse(form.unsafeWaterTypes),
     waterFilterNonUseReasons: safeJsonStringParse(form.waterFilterNonUseReasons),
+    unsafeWaterHealthProblems: safeJsonStringParse(form.unsafeWaterHealthProblems),
   };
 }
 /**
