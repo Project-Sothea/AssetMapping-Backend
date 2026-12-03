@@ -30,9 +30,13 @@ export function mapPinDbToPin(pin: PinDB): Pin {
  * Sanitize Form for SQLite insertion
  * Handles: undefined -> null, empty strings -> null, arrays -> JSON strings
  */
-export function sanitizeFormForDb(form: Form, version: number): FormDB {
+export function sanitizeFormForDb(
+  form: Form,
+  version: number
+): Omit<FormDB, 'unsafeWaterHealthProblems'> & Partial<Pick<FormDB, 'unsafeWaterHealthProblems'>> {
+  const { unsafeWaterHealthProblems, ...values } = formWriteValues(form);
   return {
-    ...formWriteValues(form),
+    ...values,
     version,
 
     // Health
@@ -62,6 +66,10 @@ export function sanitizeFormForDb(form: Form, version: number): FormDB {
     waterSources: jsonifyArray(form.waterSources),
     unsafeWaterTypes: jsonifyArray(form.unsafeWaterTypes),
     waterFilterNonUseReasons: jsonifyArray(form.waterFilterNonUseReasons),
+    // Older clients omit this answer. Do not erase it on a subsequent update.
+    ...(unsafeWaterHealthProblems === undefined
+      ? {}
+      : { unsafeWaterHealthProblems: jsonifyArray(unsafeWaterHealthProblems) }),
   };
 }
 
@@ -90,6 +98,7 @@ export function mapFormDbToForm(form: FormDB): Form {
     waterSources: safeJsonStringParse(form.waterSources),
     unsafeWaterTypes: safeJsonStringParse(form.unsafeWaterTypes),
     waterFilterNonUseReasons: safeJsonStringParse(form.waterFilterNonUseReasons),
+    unsafeWaterHealthProblems: safeJsonStringParse(form.unsafeWaterHealthProblems),
   };
 }
 /**
