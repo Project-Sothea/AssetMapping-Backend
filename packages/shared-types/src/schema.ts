@@ -122,19 +122,21 @@ export const forms = pgTable('forms', {
   handwashingBeforeMealsReason: text(),
   pressingHealthNeed: text(),
 
-  // December 2026 survey
-  mostAffectingCondition: text(),
+  // December 2026 survey (separate from the sync version)
+  questionnaireVersion: text(),
+  currentHealthConcern: text(),
+  mostImpactfulConditionDescription: text(),
   conditionManagementDifficulty: text(),
   lastMedicalCareExperience: text(),
-  healthMaintenanceActivities: text(),
-  healthierEatingChanges: text(),
+  healthyLivingPractices: text(),
+  healthierEatingChangesNeeded: text(),
   unsafeWaterHealthProblems: text(),
   otherUnsafeWaterHealthProblems: text(),
   unsafeWaterOtherDifficulties: text(),
-  previousVisitLearnings: text(),
-  previousVisitApplications: text(),
-  previousVisitBarriers: text(),
-  healthSupportPreferences: text(),
+  previousVisitLearningRecall: text(),
+  previousVisitLearningApplication: text(),
+  previousVisitLearningBarriers: text(),
+  futureHealthSupportRequested: text(),
 });
 
 // Preserves pre-migration values for rollback; excluded from the form API.

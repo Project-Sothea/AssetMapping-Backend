@@ -13,7 +13,8 @@
     "start": "node dist/server.js",
     "migrate": "npx drizzle-kit migrate",
     "lint": "eslint . && prettier -c .",
-    "format": "eslint . --fix && prettier -w ."
+    "format": "eslint . --fix && prettier -w .",
+    "test:december": "node --import tsx scripts/december-survey.test.ts"
   },
   "keywords": [
     "asset-mapping",
